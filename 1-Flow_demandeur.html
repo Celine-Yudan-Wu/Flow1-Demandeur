@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Éducaloi · Espace demandeur</title><meta name="description" content="Demandez un atelier d’éducation juridique et suivez son jumelage.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@600;700;800&display=swap">
+<style>
+:root{--ink:#303b45;--muted:#4d5963;--deep:#025e73;--line:#cbd3d6;--pale:#e7f7f9;--orange:#f28322;--paper:#f5f5f5;--title:Montserrat,"Avenir Next",Arial,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 Lato,"Avenir Next",Arial,sans-serif}a{color:var(--deep)}button{cursor:pointer}button,input,textarea,select{font:inherit;color:inherit}:focus-visible{outline:3px solid #b7510c;outline-offset:3px}h1,h2,h3,p,dl{margin:0 0 10px}h1,h2,h3{font-family:var(--title);color:var(--deep);line-height:1.19}h1{font-size:clamp(29px,4.5vw,46px);font-weight:800;letter-spacing:-.025em;line-height:1.05}h2{font-size:23px;line-height:1.2;font-weight:750}h3{font-size:19px;line-height:1.25;font-weight:700}p,.muted,small{color:var(--muted)}small{font-size:.86rem}
+.wrap{max-width:1250px;margin:auto;padding-inline:32px}.top,.between,.actions,.nav,.links,.account,.identity{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.top,.between{justify-content:space-between}.top{min-height:88px}.brand{color:var(--ink);text-decoration:none;font:500 32px "Avenir Next",Arial,sans-serif;letter-spacing:-1.5px;white-space:nowrap}.brand b{display:inline-grid;place-items:center;width:31px;height:31px;border:3px solid #aab5ba;border-radius:50% 3px 50% 50%;color:#a64a0c;font-size:22px;line-height:1;margin-right:7px}.links{gap:17px;font:700 .81rem var(--title)}.links a{color:var(--ink);text-decoration:none}.links a:hover,.nav a:hover{text-decoration:underline}.account{gap:7px}.account .avatar{width:25px;height:25px;font-size:10px}
+header{background:#fff}.navline{border-block:1px solid #e8ebec}.nav{min-height:55px;gap:22px}.nav a{font:800 .81rem var(--title);text-transform:uppercase;padding:15px 0;margin-right:10px;color:var(--ink);text-decoration:none}.nav a[aria-current]{box-shadow:inset 0 -4px var(--orange);color:var(--deep)}.skip{position:fixed;top:8px;left:10px;background:#fff;padding:8px;z-index:10;translate:0 -150%}.skip:focus{translate:0}
+.hero{background:var(--deep);color:white}.hero-inner{display:flex;justify-content:space-between;align-items:center;gap:22px;padding-block:34px}.hero h1{color:#fff}.hero p{color:#f5fbfc;margin-bottom:0;font-size:1.06rem}.hero .kicker{font:800 .77rem var(--title);letter-spacing:.12em;text-transform:uppercase}.kicker:after{content:"";display:block;width:36px;height:4px;background:var(--orange);margin:8px 0 12px}
+main{min-height:53vh;padding-block:24px 44px}main:focus{outline:none}.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;min-height:42px;border:1px solid #9eb4c4;background:white;color:var(--deep);font:800 12px/1.3 var(--title);letter-spacing:.035em;text-transform:uppercase;text-decoration:none;text-align:center}.btn:hover{background:var(--pale);border-color:var(--deep)}.btn.primary,.btn[aria-pressed=true]{background:var(--deep);color:white;border-color:var(--deep)}.btn.primary:hover,.btn[aria-pressed=true]:hover{background:#014658}.btn.orange{background:var(--orange);color:#2b190c;border-color:var(--orange);white-space:nowrap}.btn.orange:hover{background:#ffa758}.btn.compact{font:700 .91rem/1.25 Lato,Arial,sans-serif;text-transform:none;letter-spacing:0;border-radius:4px;min-height:36px;padding:7px 11px}.btn.text-button{border-color:transparent;text-decoration:underline;background:transparent}
+.panel,.card{border:1px solid var(--line);border-radius:4px;background:#fff;padding:19px}.list-head{margin:0 0 13px}.list-head h2,.between h2{margin:0}.filters{display:flex;gap:7px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{display:flex;flex-direction:column;min-width:0;padding:17px 18px;border-color:#ccd7da;border-radius:6px}.card h3{font-size:18px;margin:8px 0 4px}.org span{margin:0 3px}.org{font-size:14px;color:var(--ink);margin-bottom:6px}.category{color:var(--muted);font-size:12px;font-weight:650}.tag{display:inline-block;padding:3px 8px;border-radius:4px;font-size:12px;font-weight:750;background:#e7f2fa;color:#184e73}.tag.waiting{background:#fff0dc;color:#78421b}.tag.offer{background:#ffeddc;color:#783b29}.tag.confirmed{background:#e1f4e9;color:#215f45}.tag.neutral{background:#eef0f1;color:#39454e}.schedule{display:flex;align-items:flex-start;gap:9px;margin:8px 0 10px;padding:9px 10px;border-left:3px solid var(--deep);border-radius:3px;background:var(--pale);color:var(--deep)}.schedule .control-icon{margin-top:2px}
+.schedule small{display:block;color:inherit;font-size:12px;font-weight:700;margin-bottom:3px}
+.schedule strong{display:block;font-size:14px;line-height:1.3}
+.schedule.fixed{background:#edf0f7;color:#283b64;border-left-color:#54678b}
+.schedule.confirmed{background:#e1f4e9;color:#215f45;border-left:3px solid #348464}
+.schedule.proposed{background:#fff1de;color:#713d16;border-left-color:#bf8a51}
+.breadcrumb{margin-bottom:16px}.breadcrumb a{font-weight:700}.split,.confirmed-layout{display:grid;align-items:start;gap:20px;grid-template-columns:minmax(220px,.65fr) minmax(0,1.75fr)}.confirmed-layout{grid-template-columns:minmax(0,1.75fr) minmax(270px,1fr)}.stack>*+*{margin-top:14px}.accent{border-left:5px solid var(--orange)}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.facts.vertical{grid-template-columns:1fr}.facts dt{font:800 .78rem var(--title);text-transform:uppercase;color:var(--deep);letter-spacing:.025em}.facts dd{margin:4px 0 0;font-weight:700;overflow-wrap:anywhere}.identity{flex-wrap:nowrap;margin-bottom:10px}.identity h3,.identity p{margin:0}.avatar{flex:none;display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--pale);color:var(--deep);font-weight:800}.person{display:flex;justify-content:space-between;align-items:center;gap:14px}.person-info{min-width:0;flex:1}.person-actions{display:grid;gap:8px;flex:none;align-self:flex-end}.person .schedule{margin:0}.manage{position:relative}.manage summary{cursor:pointer;list-style:none}.manage summary::-webkit-details-marker{display:none}.manage>div{position:absolute;z-index:2;top:100%;left:0;display:grid;width:max-content;max-width:85vw;padding:7px;background:white;border:1px solid var(--line);box-shadow:0 5px 13px #00344b22}.manage .btn{justify-content:start;border:0}.files{list-style:none;padding:0;margin:0}.files li{border-top:1px solid var(--line);padding:8px 0}.chatlog{max-height:250px;overflow:auto;margin:12px 0}.msg{width:fit-content;max-width:94%;padding:8px 11px;border-radius:6px;background:var(--pale);margin-bottom:8px;white-space:pre-wrap;overflow-wrap:anywhere}.msg.mine{margin-left:auto;background:var(--deep);color:white;border-radius:12px 12px 3px 12px}.msg.mine small{color:var(--pale)}.msg small{display:block;font-weight:700}.right{justify-content:flex-end}
+.form-shell{max-width:960px;margin:auto}.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;padding:0;margin:0 0 17px;gap:9px}.steps li{display:flex;gap:6px;align-items:center;border-top:4px solid var(--line);padding:9px 0;color:var(--muted);font-weight:700;font-size:.9rem}.steps li[aria-current]{border-color:var(--orange);color:var(--deep)}.steps .done{border-color:var(--deep);color:var(--deep)}.steps li span{display:grid;place-items:center;flex:none;width:23px;height:23px;border-radius:50%;background:white;font-size:.83rem}.steps li[aria-current] span{background:var(--deep);color:white}.form-panel{padding:clamp(16px,4vw,32px)}.form-panel>p:first-of-type{margin-bottom:18px}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}label,legend{font-weight:700}label{display:block}input,select,textarea{display:block;width:100%;border:1px solid #abbfce;border-radius:4px;background:white;padding:8px 10px;margin:4px 0 13px;min-height:42px}select{appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--deep) 50%),linear-gradient(135deg,var(--deep) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}textarea{resize:vertical}input[type=checkbox],input[type=radio]{width:18px;height:18px;min-height:0;flex:none;padding:0;margin:2px 0 0;accent-color:var(--deep)}fieldset{border:0;padding:0;margin:0 0 14px;min-width:0}legend{margin-bottom:7px;padding:0}.choice,.check{display:flex;align-items:flex-start;gap:9px}.choice{padding:11px 12px;border:1px solid #9eb4c4;border-radius:4px;margin-bottom:8px;cursor:pointer}.choice:has(:checked){border-color:var(--deep);box-shadow:inset 0 0 0 1px var(--deep);background:var(--pale)}.choice small{display:block;font-weight:400}.check{width:fit-content;margin-bottom:9px}.subpanel{margin-block:14px;padding:13px;background:var(--paper);border-radius:4px}.callout{background:var(--pale);border-left:4px solid var(--deep);padding:10px 14px;margin:0 0 15px;color:var(--deep)}.callout p{margin:3px 0 0}.form-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:19px}.review section{border-bottom:1px solid var(--line);padding:9px 0;margin-bottom:10px}.review section div{min-width:0;overflow-wrap:anywhere}.review p{margin:0}.error{color:#a63723;font-weight:700}.error:empty{display:none}
+dialog{width:min(560px,92vw);max-height:92vh;border:1px solid var(--line);border-top:5px solid var(--orange);border-radius:6px;padding:22px;color:var(--ink)}dialog::backdrop{background:#132a47a0}.dialog-heading{margin-bottom:14px}#notice:empty{display:none}#notice{position:fixed;z-index:10;bottom:15px;right:15px;max-width:calc(100vw - 30px);padding:10px 14px;background:var(--deep);color:white;border-left:4px solid var(--orange);box-shadow:0 2px 8px #0003}footer{background:var(--deep);color:white;padding-block:15px;font-size:.88rem}.reset{background:transparent;color:white;border:0;text-decoration:underline;padding:4px 0}
+@media(max-width:800px){.wrap{padding-inline:18px}.split,.confirmed-layout{grid-template-columns:1fr}.hero-inner{min-height:auto}.person{align-items:flex-start}.person-actions{max-width:180px}.top{padding-block:10px}.links{column-gap:13px}}
+@media(max-width:560px){.hero-inner{align-items:flex-start;flex-direction:column}.grid,.field-grid{grid-template-columns:1fr}.person{display:block}.person-actions{max-width:none;margin-top:12px}.steps{gap:4px}.steps li{display:grid;align-content:start;overflow-wrap:anywhere;font-size:.72rem;line-height:1.18}.nav{gap:16px}.nav a{font-size:.74rem}.btn{min-height:44px}.links a{font-size:.75rem}.panel,.card{padding:14px}}
+
+.availability-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin:0 0 16px}
+.availability-calendar,.availability-editor{border:1px solid var(--line);border-radius:5px;padding:14px;background:#fff}
+.availability-editor{background:#f9fcfc}
+.calendar-nav{margin-bottom:10px;gap:4px;flex-wrap:nowrap}
+.calendar-nav h3{margin:0;text-align:center;text-transform:capitalize}
+.availability-layout .icon-button{width:44px;min-height:44px;flex:none;padding:0}
+.availability-layout .range-remove{float:right;margin-top:1px}
+.availability-layout .icon{display:inline-grid;place-items:center;width:17px;height:17px;position:relative;flex:none}
+.availability-layout .icon-chevron:before,.selected-date:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}
+.availability-layout .icon-back:before{transform:rotate(135deg)}
+.availability-layout .icon-plus:before,.availability-layout .icon-plus:after,.availability-layout .icon-close:before,.availability-layout .icon-close:after{content:"";position:absolute;width:13px;height:2px;background:currentColor;border-radius:1px;transform:rotate(var(--rotation,0deg))}
+.availability-layout .icon-plus:after{--rotation:90deg}
+.availability-layout .icon-close:before{--rotation:45deg}
+.availability-layout .icon-close:after{--rotation:-45deg}
+.availability-layout .add-range{gap:7px;min-height:44px}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal-weekday{font-size:.78rem;font-weight:700;color:var(--muted)}
+.cal-day{position:relative;min-height:42px;padding:2px 0;border:1px solid var(--line);border-radius:4px;background:white;color:var(--deep);font-weight:700}
+.cal-day:hover,.cal-day[aria-pressed=true]{background:var(--pale);border-color:var(--deep)}
+.cal-day.active{background:var(--deep);color:white}
+.cal-day[aria-current=date]{box-shadow:inset 0 -3px var(--orange)}
+.cal-day span{position:absolute;top:0;right:2px;font-size:.65rem}
+.availability-editor h3{text-transform:capitalize}
+.availability-range{border:1px solid var(--line);border-radius:4px;padding:7px 9px;margin:0 0 9px;background:white}
+.availability-range .field-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}
+.availability-range select{min-width:0;margin-bottom:7px}
+.availability-range legend{font-size:.89rem;color:var(--deep);margin-bottom:0;padding-inline:4px}
+.selected-dates{margin-bottom:16px}
+.selected-dates ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.selected-date{display:flex;width:100%;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;text-align:left;background:white;border:1px solid var(--line);border-radius:4px;padding:7px 11px;color:var(--deep)}
+.selected-date:hover{background:var(--pale);border-color:var(--deep)}
+.selected-date span{color:var(--muted);flex:1;text-align:right}.selected-date:after{align-self:center;margin-inline:3px;flex:none}
+@media(max-width:720px){.availability-layout{grid-template-columns:1fr}}
+@media(max-width:395px){.cal-weekday{font-size:.69rem}.calendar-grid{gap:3px}.availability-calendar,.availability-editor{padding:9px}}
+
+.btn.with-icon,.reset.with-icon{gap:7px}
+.control-icon{width:17px;height:17px;flex:none;vertical-align:middle}
+.btn.icon-only{width:44px;min-height:44px;padding:0;flex:none}
+.person-actions .btn{min-height:44px}
+.person-name-row{display:flex;align-items:center;gap:6px}
+.person-name-row .profile-link{min-width:0;overflow-wrap:anywhere}
+.btn.person-pin,.btn.person-pin:hover,.btn.person-pin[aria-pressed=true]{border-color:transparent;border-radius:50%}
+.btn.person-pin:not([aria-pressed=true]):not(:hover){background:transparent}
+.person-pin[aria-pressed=true] .control-icon { fill:currentColor; }
+.person-actions .muted{text-align:center}
+.person-contact{display:grid;justify-items:start;gap:2px;margin:0 0 12px;padding:0;list-style:none}
+.person-contact a{display:flex;align-items:center;gap:8px;min-height:28px;text-decoration:none;text-underline-offset:3px;overflow-wrap:anywhere}
+.person-contact .control-icon{width:16px;height:16px}
+.profile-link{display:inline-flex;align-items:center;gap:12px;max-width:100%;color:var(--deep);text-decoration:none;border-radius:4px}
+.profile-link .profile-name{text-decoration:none;text-underline-offset:3px}
+.profile-link:hover .profile-name,.profile-link:focus-visible .profile-name,.person-contact a:hover,.person-contact a:focus-visible{text-decoration:underline}
+.profile-link:hover .avatar,.profile-link:focus-visible .avatar{background:var(--deep);color:white}
+.profile-link .avatar{width:44px;height:44px}
+.profile-link h3{margin:0}
+.person-info .identity{display:block}
+.person-info .identity .person-contact{display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;margin:3px 0 0 56px}
+.person-info .person-contact li,.person-info .person-contact span{min-width:0}
+.profile-page{max-width:710px}
+.reset.with-icon{display:inline-flex;align-items:center}
+.review section{flex-wrap:nowrap}
+.facts .address-fact,.facts .jurist-contact{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px}
+.jurist-contact dd{display:flex;flex-wrap:wrap;gap:6px 20px}
+.address-row{display:flex;align-items:center;gap:8px}
+.address-row span{min-width:0}
+.address-row .icon-only{margin-left:auto}
+.workshop-preview{margin:16px 0 24px;padding:clamp(14px,3vw,24px);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:4px;background:#fff}
+.workshop-preview h3{font-size:1.25rem}
+.workshop-preview h4{color:var(--deep);margin:14px 0 4px}
+.workshop-preview ul{margin:0;padding-left:20px}
+.workshop-preview .facts{margin-bottom:0;padding:12px;background:var(--pale);border-radius:4px}
+.profile-dialog-content .profile-intro{text-align:center;margin-bottom:20px}
+dialog:has(.profile-dialog-content) .dialog-heading{display:block;text-align:center;padding-inline:44px}
+dialog:has(.profile-dialog-content) .dialog-heading .btn{position:absolute;top:14px;right:14px}
+.profile-dialog-title .avatar{width:64px;height:64px;margin:0 auto 10px;font-size:22px;display:grid}
+.profile-dialog-content .facts{background:var(--pale);padding:12px;border-radius:4px;margin-block:16px}
+.profile-reviews{list-style:none;padding:0;margin:0}
+.profile-reviews li{display:flex;align-items:flex-start;gap:10px;margin-top:12px}
+.profile-reviews p{margin:4px 0 0}
+.profile-review-author small{display:block}
+.profile-verified{display:inline-flex;align-items:center;gap:5px}
+.conversation-panel{padding:0;overflow:hidden}
+.conversation-heading{display:flex;align-items:center;gap:11px;padding:15px 16px;border-bottom:1px solid var(--line)}
+.conversation-heading h2{font-size:18px;margin:0 0 2px}
+.conversation-heading p{font-size:13px;margin:0}
+.conversation-heading .avatar{width:39px;height:39px}
+.conversation-panel .chatlog,dialog:has(.chat-composer) .chatlog{background:#fafcfc;padding:12px 15px;margin:0;min-height:180px;max-height:390px;overscroll-behavior:contain}
+.chatlog .msg{font-size:14px;border-radius:12px 12px 12px 3px}
+.chatlog .msg.mine{border-radius:12px 12px 3px 12px}
+.chat-composer{border-top:1px solid var(--line);padding:12px}
+.chat-composer label{font-size:13px;margin-bottom:4px}
+.composer-field{display:flex;align-items:flex-end;gap:6px;border:1px solid #abbfce;border-radius:10px;padding:5px}
+.composer-field textarea{border:0;margin:0;min-width:0;padding:6px}
+.composer-field .primary{border-radius:6px;font-size:11px;flex:none}
+@media(max-width:450px){.composer-field{flex-wrap:wrap}.composer-field .primary{margin-left:auto}}
+.card.workshop-card{padding:0}
+.workshop-card-link{display:flex;flex:1;flex-direction:column;padding:20px;border-radius:inherit;color:var(--ink);text-decoration:none}
+.workshop-card-link:hover{background:#fafdfe}
+.workshop-card-link:hover h3,.workshop-card-link:focus-visible h3{text-decoration:underline;text-underline-offset:3px}
+.workshop-card .org{margin-bottom:8px}
+.workshop-card .schedule{padding:12px;margin-bottom:12px}
+.workshop-card .schedule strong{font-size:15px}
+.workshop-card .schedule>div{min-width:0;width:100%}
+.workshop-card .schedule>div{container-type:inline-size}
+.card-availability{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;list-style:none;margin:4px 0 0;padding:0}
+.card-availability>li{min-width:0}
+@container (max-width:310px){.card-availability{grid-template-columns:1fr}}
+.card-availability time{display:block;font-size:14px;font-weight:700}
+.card-time-ranges{display:flex;flex-wrap:wrap;gap:4px 6px;list-style:none;margin:3px 0 0;padding:0}
+.card-time-ranges li{background:#fff;border:1px solid #9dbdc7;border-radius:4px;padding:2px 6px;font-size:13px;font-weight:700}
+.workshop-meta{display:grid;gap:5px;padding:0;margin:0 0 12px;list-style:none;font-size:14px;font-weight:700}
+.workshop-meta li,.workshop-note{display:flex;align-items:center;gap:8px}
+.workshop-meta svg{width:17px;height:17px;color:var(--deep)}
+.workshop-updates{display:grid;justify-items:start;gap:8px;margin-top:auto;padding-top:4px;font-size:13px}
+.workshop-note{max-width:100%;font-weight:700}
+.workshop-note.interested,.workshop-note.proposal{padding:5px 9px;border:1px solid #af95bf;background:#f5edf8;color:#553463;border-radius:4px}
+.workshop-note.proposal{border-color:#adc8d8;background:#eaf5fb;color:var(--deep)}
+.workshop-note.quiet{color:var(--muted);font-weight:400}
+.unread-dot{width:8px;height:8px;flex:none;border-radius:50%;background:#c53535}
+.confirmed-overview .confirmed-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;margin:12px 0 16px}
+.confirmed-top .schedule{margin:0;padding:13px}
+.confirmed-top .schedule strong{font-size:18px}
+.confirmed-actions{display:grid;gap:6px}
+.confirmed-actions .btn{width:100%;border-radius:4px;font:700 13px/1.3 Lato,Arial,sans-serif;text-transform:none;letter-spacing:0}
+.confirmed-actions .manage>div{right:0;left:auto}
+.confirmed-facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:var(--pale);padding:13px 15px;border-radius:4px}
+.confirmed-facts dt{display:flex;align-items:center;gap:6px}
+.confirmed-facts .address-fact,.confirmed-location{grid-column:1/-1;border-top:1px solid #bdd9df;padding-top:10px}
+.confirmed-facts .participant-count{display:block;font-weight:400;color:var(--muted)}
+.confirmed-jurist{border-left:3px solid #9dbdc7;padding:2px 0 2px 12px;margin:18px 0}
+.confirmed-jurist p{margin-bottom:6px}
+.confirmed-jurist .person-contact{display:flex;flex-wrap:wrap;gap:3px 16px;margin:4px 0 0;font-size:14px}
+@media(max-width:560px){.confirmed-overview .confirmed-top{grid-template-columns:1fr}.confirmed-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<a class="skip" href="#main" data-act="skip">Aller au contenu</a>
+<header><div class="wrap top"><a class="brand" href="#ateliers"><b aria-hidden="true">e</b>éducaloi</a><nav class="links" aria-label="Liens du site"><a href="https://www.educationjuridique.ca/fr/actualites/">Actualités</a><a href="https://www.educationjuridique.ca/fr/a-propos/">À propos</a><a href="https://www.educationjuridique.ca/fr/nous-joindre/">Nous joindre</a><a href="https://educaloi.qc.ca/donnez-a-educaloi/">Faire un don</a><a href="https://www.educationjuridique.ca/en/" lang="en">English</a><span class="account"><span class="avatar">CR</span> Mon espace</span></nav></div>
+<div class="navline"><nav class="wrap nav" aria-label="Espace demandeur"><a href="#ateliers" id="nav-list">Mes ateliers</a><a href="#demande" id="nav-form" data-act="start-demo">Demander un atelier</a></nav></div></header>
+<div id="hero"></div><main id="main" class="wrap" tabindex="-1"></main>
+<footer><div class="wrap between"><span>Éducation juridique · Prototype du parcours demandeur · Données fictives</span><button class="reset with-icon" data-act="reset">Réinitialiser la démo</button></div></footer>
+<div id="notice" role="status" aria-live="polite"></div><dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<script>
+'use strict';
+const main=document.querySelector('main'), hero=document.querySelector('#hero'), dialog=document.querySelector('dialog');
+const people={
+ sophie:{email:'sophie.tremblay@example.org',phone:'514-555-0101',name:'Me Sophie Tremblay',initials:'ST',role:'Avocate · Droit civil · Montréal',date:'2026-11-19',time:'09:00',langs:'Français, anglais',experience:'5 ateliers animés',bio:'J’aime rendre le droit accessible aux jeunes et leur donner des outils concrets pour comprendre leurs droits. J’anime des ateliers en milieu scolaire depuis cinq ans.',message:'Bonjour! Je peux animer votre atelier le 19 novembre, de 9 h à 10 h.'},
+ camille:{email:'camille.bouchard@example.org',phone:'514-555-0102',name:'Me Camille Bouchard',initials:'CB',role:'Juge · Brossard',date:'2026-11-19',time:'14:00',langs:'Français',experience:'3 ateliers animés',bio:'J’anime des activités sur le fonctionnement de la justice auprès de groupes scolaires.',message:'Bonjour! Je suis disponible le 19 novembre, de 14 h à 15 h.'},
+ alex:{email:'alexandre.gagnon@example.org',phone:'514-555-0103',name:'Me Alexandre Gagnon',initials:'AG',role:'Avocat · Droit des affaires · Laval',date:'2026-11-24',time:'13:00',langs:'Français, anglais',experience:'4 ateliers animés',bio:'Je propose des activités participatives pour aider les jeunes à explorer les notions de droit et de consommation.',message:'Bonjour! Je peux animer votre atelier le 24 novembre, de 13 h à 14 h.'},
+ julie:{email:'julie.roy@example.org',phone:'514-555-0104',name:'Me Julie Roy',initials:'JR',role:'Avocate · Montréal',langs:'Français',experience:'6 ateliers animés',bio:'J’anime des ateliers d’éducation juridique en milieu scolaire.',message:'Bonjour! Au plaisir de rencontrer votre groupe.'}
+};
+const droitsOffers={
+ sophie:{date:'2026-12-08',time:'09:00',message:'Bonjour! Je peux animer votre atelier le 8 décembre, de 9 h à 10 h.'},
+ camille:{date:'2026-12-10',time:'14:00',message:'Bonjour! Je suis disponible le 10 décembre, de 14 h à 15 h.'},
+ alex:{date:'2026-12-15',time:'13:30',message:'Bonjour! Je peux animer votre atelier le 15 décembre, de 13 h 30 à 14 h 30.'}
+};
+function juristOffer(r,id){
+ return r.id==='droits'?{...people[id],...droitsOffers[id]}:people[id];
+}
+const seed=[
+ {id:'investir',title:'À vos marques, prêts, investissez !',domain:'Consommation',org:'École des Horizons',audience:'Primaire · 1er cycle',size:24,city:'Montréal',format:'En présentiel',address:'1200, rue des Écoles, Montréal (Québec)',duration:60,from:'2026-11-12',to:'2026-11-26',people:['sophie','camille','alex'],fresh:true,objectives:'Découvrir l’épargne et la consommation, puis distinguer les besoins des envies à l’aide de situations concrètes.',needs:'Adapter le vocabulaire au 1er cycle. Prévoir des activités visuelles et participatives.'},
+ {id:'justice',title:'La justice, ce n’est pas un jeu !',domain:'Justice',org:'École du Parc',audience:'Secondaire · 1er cycle',size:28,city:'Laval',format:'En présentiel',duration:60,from:'2026-11-23',to:'2026-11-30',people:[]},
+ {id:'regles',title:'Les règles du jeu',domain:'Citoyenneté',org:'École des Horizons',audience:'Secondaire · 2e cycle',size:25,city:'Montréal',format:'En ligne',duration:60,people:['julie'],match:{person:'julie',date:'2026-12-04',time:'10:00',confirmed:true}},
+ {id:'droits',title:'Les droits au quotidien',domain:'Droits et responsabilités',org:'École des Hirondelles',audience:'Primaire · 3e cycle',size:26,city:'Montréal',format:'En présentiel',duration:60,from:'2026-12-07',to:'2026-12-18',people:['sophie','camille','alex'],fresh:true}
+];
+const availabilityDemo={
+ id:'demo-disponibilites',title:'À vos marques, prêts, investissez!',
+ domain:'Éducation financière, Entrepreneuriat',org:'École des Érable',
+ audience:'5e secondaire',size:25,city:'Montréal',language:'Français',
+ format:'En présentiel',duration:60,people:[],
+ availability:[
+  {date:'2026-12-15',ranges:[{start:'08:00',end:'12:00'}]},
+  {date:'2026-12-16',ranges:[{start:'12:00',end:'14:00'}]},
+  {date:'2026-12-17',ranges:[{start:'08:00',end:'12:00'}]}
+ ]
+};
+const catalogUrl='https://www.educationjuridique.ca/fr/enseignant/activites/demande/';
+const key='educaloi-demandeur-demo-disponibilites-v1';
+function initial(){return {requests:structuredClone([availabilityDemo,...seed]),draft:null,messages:{}};}
+let state;
+try{state=JSON.parse(localStorage.getItem(key))||initial();}catch{state=initial();}
+let filter='all', step=0, formData={}, seenDraft=false, returnFocus=null, noticeTimer;
+let availabilityMonth='', activeDate='';
+const steps=['L’atelier','Public et établissement','Disponibilités','Coordonnées','Vérification'];
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plural=(n,one,many)=>n+' '+(n===1?one:many);
+const dateFmt=(value,options={day:'numeric',month:'long',year:'numeric'})=>value?new Intl.DateTimeFormat('fr-CA',{...options,timeZone:'UTC'}).format(new Date(value+'T12:00:00Z')):'';
+const timeFmt=value=>{if(!value)return '';const [h,m]=value.split(':');return Number(h)+' h'+(Number(m)?' '+m:'');};
+function endAt(time,duration){const [h,m]=time.split(':').map(Number),total=h*60+m+Number(duration);return String(Math.floor(total/60)%24).padStart(2,'0')+':'+String(total%60).padStart(2,'0');}
+function slot(date,time,duration){return dateFmt(date)+(time?' · '+timeFmt(time)+' à '+timeFmt(endAt(time,duration)):'');}
+function period(from,to){if(!from)return to?dateFmt(to):'Dates à préciser';if(!to||from===to)return dateFmt(from);if(from.slice(0,7)===to.slice(0,7))return Number(from.slice(8))+' au '+dateFmt(to);return 'Du '+dateFmt(from)+' au '+dateFmt(to);}
+function timing(r){if(r.match?.confirmed)return slot(r.match.date,r.match.time,r.duration);if(r.availability?.length)return availabilitySummary(r.availability);if(r.date)return slot(r.date,r.time,r.duration)+(r.date2?' ou '+slot(r.date2,r.time2,r.duration):'');return r.periodText||period(r.from,r.to);}
+function save(){try{localStorage.setItem(key,JSON.stringify(state));}catch{}}
+function notify(message){const box=document.querySelector('#notice');box.textContent=message;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>box.textContent='',4500);}
+const iconPaths={
+ location:'M20 10c0 5-8 10-8 10s-8-5-8-10a8 8 0 1 1 16 0ZM12 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z',
+ language:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM3 12h18M12 3c2.6 2.5 4 5.5 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.5-4-9s1.4-6.5 4-9Z',
+ group:'M8 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-5 7v-2a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v2m4-13a3 3 0 0 1 0 6m-1 2h2a3 3 0 0 1 3 3v2',
+ add:'M12 5v14M5 12h14',
+ copy:'M9 9h11v11H9zM16 5V4H4v12h1',
+ mail:'M4 6h16v12H4zM4 7l8 6 8-6',
+ phone:'m8 4 3 4-2 2a12 12 0 0 0 5 5l2-2 4 3-1 3c-1 2-7 0-11-4S2 5 5 4z',
+ chat:'M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.4-3.1A7.5 7.5 0 1 1 20 11.5Z',
+ pin:'M9 4h6v2l-1 1v5l3 3v1H7v-1l3-3V7L9 6V4Zm3 12v5',
+ check:'m5 12 4 4L19 6',
+ calendar:'M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1ZM8 3v4m8-4v4M4 10h16m-8 2v5m-2.5-2.5h5',
+ edit:'m4 20 4.5-1 10-10-3.5-3.5-10 10L4 20Zm9.5-13 3.5 3.5',
+ download:'M12 4v11m-4-4 4 4 4-4M5 16v4h14v-4',
+ save:'M5 4h12l3 3v13H4V4h1Zm3 0v6h8V4M8 20v-6h8v6',
+ back:'m14 6-6 6 6 6',
+ send:'M3 10.5 21 4l-6.5 17-3.4-7.1L3 10.5Zm8.1 3.4L21 4',
+ close:'m6 6 12 12M6 18 18 6',
+ swap:'M3 8h17l-3-3m4 11H4l3 3',
+ reset:'M4 11a8 8 0 1 1 1.5 5M4 6v5h5'
+};
+const icon=name=>`<svg class="control-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${iconPaths[name]}"/></svg>`;
+const withIcon=(name,label)=>icon(name)+`<span>${label}</span>`;
+const speak=label=>`aria-label="${esc(label)}" title="${esc(label)}"`;
+const link=(href,text,style='')=>`<a class="btn ${style}" href="${href}">${text}</a>`;
+const button=(action,text,style='',data='')=>`<button type="button" class="btn ${style}" data-act="${action}" ${data}>${text}</button>`;
+const avatar=id=>`<span class="avatar" aria-hidden="true">${people[id].initials}</span>`;
+function status(r){return r.match?.confirmed?['confirmed','Confirmé']:['waiting','En cours'];}
+function tag(r){if(r.cancelled)return '<span class="muted">Atelier annulé</span>';const [style,label]=status(r);return `<span class="tag ${style}">${label}</span>`;}
+function fact(label,value){return value?`<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`:'';}
+function banner(kicker,title,caption,action=''){hero.innerHTML=`<section class="hero"><div class="wrap hero-inner"><div><p class="kicker">${kicker}</p><h1>${title}</h1><p>${caption}</p></div>${action}</div></section>`;}
+function cardSchedule(r){
+ const match=r.match;
+ const days=match?.date&&match.time
+  ?[{date:match.date,ranges:[{start:match.time,end:endAt(match.time,r.duration)}]}]
+  :r.availability?.length?r.availability:legacyAvailability({...r,mode:'fixed',second:Boolean(r.date2)});
+ if(!days.length)return `<strong>${esc(timing(r))}</strong>`;
+ return `<ul class="card-availability">${orderedAvailability(days).map(day=>`<li>
+ <time datetime="${esc(day.date)}">${dateFmt(day.date)}</time>
+ <ul class="card-time-ranges">${[...day.ranges].sort((a,b)=>a.start.localeCompare(b.start)).map(range=>`<li>${esc(activityTime([range]))}</li>`).join('')}</ul></li>`).join('')}</ul>`;
+}
+function card(r){
+ const count=r.people.length;
+ const scheduleState=r.match?.confirmed?'confirmed':r.match?'proposed':r.date&&!r.date2?'fixed':'';
+ const city=r.city?.trim()||(r.format==='En ligne'?'En ligne':'Ville non précisée');
+ const interest=count?plural(count,'juriste intéressé','juristes intéressés'):'Aucun juriste intéressé';
+ const pending=r.match&&!r.match.confirmed;
+ const update=r.match?.confirmed
+  ?`<span class="workshop-note quiet">${esc(people[r.match.person].name)}</span>`
+  :`<span class="workshop-note ${count?'interested':'quiet'}">${count?icon('chat'):''}${interest}${count?(r.fresh?'<span class="unread-dot" role="img" aria-label="Nouvelle activité" title="Nouvelle activité"></span>':'<span class="unread-dot" aria-hidden="true"></span>'):''}</span>`;
+ return `<article class="card workshop-card"><a class="workshop-card-link" href="#atelier/${r.id}">
+ <div class="between"><span class="category">Domaine · ${esc(r.domain)}</span>${tag(r)}</div>
+ <h3>${esc(r.title)}</h3><p class="org">${esc(r.org)}</p>
+ <div class="schedule ${scheduleState}">${icon('calendar')}<div><small>${r.match?.confirmed?'Date confirmée':pending?'Horaire proposé':'Disponibilités souhaitées'}</small>${cardSchedule(r)}</div></div>
+ <ul class="workshop-meta"><li>${withIcon('location',esc(city))}</li><li>${withIcon('group',esc(r.audience))}</li><li>${withIcon('language',esc(r.language||'Français'))}</li></ul>
+ ${r.cancelled?'':`<div class="workshop-updates">${pending?`<span class="workshop-note proposal">${withIcon('calendar','Proposition envoyée')}</span>`:''}${update}</div>`}
+ </a></article>`;
+}
+function workshopHasEnded(r,montrealNow){
+ const match=r.match;
+ if(r.cancelled||!match?.confirmed||!match.date||!match.time)return false;
+ const start=Date.parse(match.date+'T'+match.time+':00Z');
+ // Compare both values on the Montréal wall clock, including overnight workshops.
+ return start+Number(r.duration)*60000<=montrealNow;
+}
+function montrealClock(now){
+ const parts=new Intl.DateTimeFormat('en-CA',{
+  timeZone:'America/Toronto',year:'numeric',month:'2-digit',day:'2-digit',
+  hour:'2-digit',minute:'2-digit',hourCycle:'h23'
+ }).formatToParts(now);
+ const {year,month,day,hour,minute}=Object.fromEntries(parts.map(({type,value})=>[type,value]));
+ return Date.UTC(Number(year),Number(month)-1,Number(day),Number(hour),Number(minute));
+}
+function dashboard(){
+ banner('Espace demandeur','Mes ateliers','Suivez vos demandes, consultez les juristes intéressés et préparez vos ateliers.',link(catalogUrl,withIcon('add','Demander un atelier'),'orange with-icon'));
+ const now=montrealClock(new Date());
+ const all=[],archived=[];
+ const hiddenDemoCards=new Set(['investir','justice','droits']);
+ for(const request of state.requests){
+  if(!hiddenDemoCards.has(request.id))(workshopHasEnded(request,now)?archived:all).push(request);
+ }
+ const group={all,waiting:all.filter(r=>!r.cancelled&&!r.match?.confirmed),confirmed:all.filter(r=>!r.cancelled&&r.match?.confirmed),archived};
+ main.innerHTML=`${state.draft?`<div class="callout between"><span><strong>Brouillon enregistré</strong> · Reprenez votre demande là où vous l’avez laissée.</span>${link('#demande/brouillon',withIcon('edit','Reprendre le brouillon'),'compact with-icon')}</div>`:''}
+ <section aria-labelledby="list-title"><div class="between list-head"><h2 id="list-title">Vos demandes</h2><div class="filters" role="group" aria-label="Filtrer les demandes">${[['all','Tous'],['waiting','En cours'],['confirmed','Confirmé'],['archived','Archivés']].map(([k,label])=>`<button class="btn compact" data-act="filter" data-value="${k}" aria-pressed="${k===filter}">${label} (${group[k].length})</button>`).join('')}</div></div>
+ <div class="grid">${group[filter].length?group[filter].map(card).join(''):`<p class="panel">${filter==='archived'?'Aucun atelier archivé.':'Aucune demande dans cette catégorie.'}</p>`}</div></section>`;
+}
+function orderedPeople(r){
+ const pinned=new Set(r.pinnedPeople);
+ return [...r.people].sort((a,b)=>Number(pinned.has(b))-Number(pinned.has(a)));
+}
+function chatButton(r,id){
+ const name='Discuter avec '+people[id].name;
+ const unread=Boolean(juristOffer(r,id).message&&!r.readConversations?.includes(id));
+ const dot=unread?'<span class="unread-dot" aria-hidden="true"></span>':'';
+ return button('chat',withIcon('chat','Discuter')+dot,'compact with-icon',`data-person="${id}" aria-label="${esc(name+(unread?' — message non lu':''))}"`);
+}
+function personCard(r,id){
+ const p=juristOffer(r,id),pending=r.match?.person===id;
+ const pinned=r.pinnedPeople?.includes(id)??false;
+ const profileUrl='#atelier/'+r.id+'/profil/'+id;
+ return `<article class="person panel">
+ <div class="person-info"><div class="identity"><div class="person-name-row"><a class="profile-link" href="${profileUrl}" data-act="open-profile" data-person="${id}" aria-haspopup="dialog" ${speak('Voir le profil de '+p.name)}>${avatar(id)}<h3 class="profile-name">${p.name}</h3></a>${button('pin-person',icon('pin'),'icon-only person-pin',`data-person="${id}" aria-pressed="${pinned}" aria-label="Épingler le profil de ${esc(p.name)}" title="${pinned?'Désépingler':'Épingler'}"`)}</div>
+ <ul class="person-contact" aria-label="Coordonnées">
+ <li><a href="mailto:${p.email}">${withIcon('mail',p.email)}</a></li>
+ <li><a href="tel:+1${p.phone.replaceAll('-','')}">${withIcon('phone',p.phone)}</a></li>
+ </ul></div>
+ <div class="schedule">${icon('calendar')}<div><small>${esc(p.name.split(' ')[1])} a proposé</small><strong>${p.date?slot(p.date,p.time,r.duration):p.hint||'À préciser'}</strong></div></div></div>
+ <div class="person-actions">
+ ${r.match||r.cancelled?'':button('match',withIcon('check','Choisir ce juriste'),'primary compact with-icon',`data-person="${id}" aria-label="Choisir ce juriste : ${p.name}"`)}
+ ${chatButton(r,id)}
+ ${pending?'<span class="muted">Proposition envoyée</span>':''}</div></article>`;
+}
+function profilePage(r,id){
+ const p=people[id];
+ banner('Profil du juriste',p.name,p.role);
+ main.innerHTML=`<div class="breadcrumb">${link('#atelier/'+r.id,withIcon('back','Retour à la demande'),'compact with-icon')}</div>
+ <section class="panel profile-page"><h2>À propos</h2>${profile(id)}${profileReviews(id)}
+ <div class="actions">${r.match||r.cancelled?'':button('match',withIcon('check','Choisir ce juriste'),'primary compact with-icon',`data-person="${id}"`)}
+ ${chatButton(r,id)}</div></section>`;
+}
+function workshopAddress(r){
+ const supplied=r.address?.trim();
+ if(supplied&&!(r.id==='investir'&&supplied==='1200, rue des Écoles, Montréal (Québec)'))return supplied;
+ const city=r.city?.trim()||'Montréal';
+ const postalCode=({'Montréal':'H2X 1V3','Laval':'H7N 3Y2','Longueuil':'J4K 2T8','Québec':'G1K 3W2'})[city];
+ return '1842, rue des Craies, entrée B, '+city+' (Québec)'+(postalCode?' '+postalCode:'');
+}
+function locationFact(r,label='Adresse'){
+ if(r.format==='En ligne')return fact('Format','En ligne');
+ return `<div class="address-fact"><dt>${label}</dt><dd class="address-row"><span>${esc(workshopAddress(r))}</span>${button('copy-address',icon('copy'),'compact icon-only',speak('Copier l’adresse'))}</dd></div>`;
+}
+async function copyAddress(r){
+ const address=workshopAddress(r);
+ try {
+  await navigator.clipboard.writeText(address);
+  notify('Adresse copiée.');
+ } catch {
+  modal('Copier l’adresse',`<label>Adresse<input data-copy-text readonly value="${esc(address)}"></label><p>Utilisez le raccourci de copie de votre appareil.</p>`);
+  const field=dialog.querySelector('[data-copy-text]');
+  field.focus();field.select();
+  try{
+   if(document.execCommand('copy')){close();notify('Adresse copiée.');}
+  }catch{}
+ }
+}
+function summary(r){return `<aside class="panel"><h2>Votre demande</h2><dl class="facts vertical">${fact('Établissement',r.org)}${fact('Groupe',r.audience+' · '+plural(r.size,'participant','participants'))}${fact('Disponibilités',timing(r))}${locationFact(r)}${fact('Durée',r.duration+' minutes')}</dl></aside>`;}
+function detail(r){
+ if(r.fresh){r.fresh=false;save();}
+ banner('Mes ateliers',esc(r.title),esc(r.org)+' · '+esc(r.audience));
+ let content;
+ if(r.cancelled){content=`<div class="split">${summary(r)}<section class="panel"><h2>Atelier annulé</h2><p>Cette demande est fermée.</p></section></div>`;}
+ else if(r.match?.confirmed){content=confirmed(r);}
+ else{
+  const pending=r.match;
+  content=`<div class="split">${summary(r)}<section class="stack" aria-label="Jumelage">
+  ${pending?`<section class="panel accent"><h2>${pending.previous?'Nouvel horaire proposé':'Proposition envoyée'}</h2><p><strong>En attente de la réponse de ${people[pending.person].name}</strong><br>${slot(pending.date,pending.time,r.duration)}</p>${pending.previous?`<p>Horaire actuel : ${slot(pending.previous.date,pending.previous.time,r.duration)}</p>`:''}<div class="actions">${button('simulate','Simuler l’acceptation','compact primary')}${button('decline','Simuler un refus','compact')}${button('withdraw',withIcon('close','Retirer la proposition'),'compact with-icon')}</div></section>`:''}
+  <div><h2>${r.people.length?plural(r.people.length,'juriste intéressé','juristes intéressés'):'En attente de juristes'}</h2><p>${r.people.length?'Consultez les profils et les disponibilités avant de choisir un créneau.':'Votre demande est enregistrée. Revenez ici pour consulter les réponses.'}</p></div>
+  ${orderedPeople(r).map(id=>personCard(r,id)).join('')||`<div class="callout">${button('demo-interest','Simuler l’intérêt d’une juriste','compact')}</div>`}
+  </section></div>`;
+ }
+ main.innerHTML=`<div class="breadcrumb between"><a href="#ateliers">Mes ateliers</a></div>${content}`;
+}
+function confirmed(r){
+ const p=people[r.match.person];
+ return `<div class="confirmed-layout"><div class="stack">
+ <section class="panel confirmed-overview"><h2>Jumelage confirmé</h2>
+ <div class="confirmed-top"><div class="schedule confirmed">${icon('calendar')}<div><small>Créneau confirmé</small><strong>${esc(slot(r.match.date,r.match.time,r.duration))}</strong></div></div>
+ <div class="confirmed-actions">${button('calendar',withIcon('calendar','Ajouter au calendrier'),'primary with-icon')}
+ <details class="manage"><summary class="btn with-icon">${withIcon('edit','Gérer l’atelier')}</summary><div>${button('reschedule',withIcon('edit','Modifier l’horaire'),'compact with-icon')}${button('change-person',withIcon('swap','Changer de juriste'),'compact with-icon')}${button('cancel',withIcon('close','Annuler l’atelier'),'compact with-icon')}</div></details></div></div>
+ <section class="confirmed-jurist"><h3>Votre juriste</h3><p><strong>${esc(p.name)}</strong></p><p>${esc(p.role)}</p>
+ <ul class="person-contact" aria-label="Coordonnées du juriste"><li><a href="mailto:${p.email}">${withIcon('mail',p.email)}</a></li><li><a href="tel:+1${p.phone.replaceAll('-','')}">${withIcon('phone',p.phone)}</a></li></ul></section>
+ <h3>Détails de l’atelier</h3>
+ <dl class="facts confirmed-facts">
+ <div><dt>${withIcon('group','Public')}</dt><dd>${esc(r.audience)}<span class="participant-count">${plural(r.size,'participant','participants')}</span></dd></div>
+ <div><dt>${withIcon('calendar','Durée')}</dt><dd>${r.duration} minutes</dd></div>
+ <div><dt>${withIcon('language','Langue')}</dt><dd>${esc(r.language||'Français')}</dd></div>
+ ${r.format==='En ligne'?`<div class="confirmed-location"><dt>${withIcon('location','Lieu')}</dt><dd>En ligne</dd></div>`:locationFact(r,withIcon('location','Lieu'))}
+ </dl>
+ ${r.objectives?`<h3>Objectifs pédagogiques</h3><p>${esc(r.objectives)}</p>`:''}${r.needs?`<h3>Besoins particuliers</h3><p>${esc(r.needs)}</p>`:''}</section>
+ <section class="panel"><h2>Matériel pédagogique</h2><p>Exemples de documents pour préparer l’atelier.</p><ul class="files">${['Guide d’animation','Présentation','Fiches d’activités'].map((name,i)=>`<li class="between"><span><span class="tag neutral">TXT</span> ${name}</span>${button('material',icon('download'),'compact icon-only',`data-value="${i}" ${speak('Télécharger : '+name)}`)}</li>`).join('')}</ul></section>
+ <section class="panel"><h2>Profil de votre juriste</h2>${profile(r.match.person)}</section></div>
+ <aside class="panel conversation-panel" aria-labelledby="conversation-title"><div class="conversation-heading">${avatar(r.match.person)}<div><h2 id="conversation-title">Conversation</h2><p>${esc(p.name)}</p></div></div>${chat(r,r.match.person,false)}</aside></div>`;
+}
+function profileFacts(p){
+ return `<dl class="facts">${fact('Langues',p.langs)}${fact('Expérience',p.experience)}</dl>`;
+}
+function profile(id){
+ const p=people[id];
+ return `<div class="identity">${avatar(id)}<div><h3>${p.name}</h3><p>${p.role}</p></div></div><p>${p.bio}</p>${profileFacts(p)}`;
+}
+const juristReviews={
+ sophie:[
+  ['YD','Yasmine Desrosiers','Enseignante au secondaire','Les exemples ont aidé les élèves à mieux comprendre leurs droits.'],
+  ['HT','Hugo Tremblay','Conseiller pédagogique','L’atelier était bien adapté à notre groupe et les élèves ont participé.']
+ ],
+ camille:[['ML','Mélanie Lavoie','Enseignante au primaire','Les élèves ont posé beaucoup de questions sur le rôle des juges.']],
+ alex:[['NB','Nadia Bérubé','Enseignante au secondaire','Les mises en situation ont aidé les élèves à expliquer leurs décisions.']],
+ julie:[['SB','Samuel Beaulieu','Conseiller pédagogique','Les exemples du quotidien ont facilité les échanges avec le groupe.']]
+};
+function profileReviews(id){
+ return `<section><h3>Avis</h3><ul class="profile-reviews">${juristReviews[id].map(([initials,name,title,review])=>
+  `<li><span class="avatar" aria-hidden="true">${esc(initials)}</span><div class="profile-review-author"><strong>${esc(name)}</strong><small>${esc(title)}</small><p>${esc(review)}</p></div></li>`
+ ).join('')}</ul></section>`;
+}
+function openProfile(id){
+ const p=people[id];
+ const verification=p.role.split(' · ')[0]==='Avocate'?'Avocate vérifiée':p.role.split(' · ')[0]==='Avocat'?'Avocat vérifié':'Identité professionnelle vérifiée';
+ modal(`<span class="profile-dialog-title">${avatar(id)}${esc(p.name)}</span>`,`<div class="profile-dialog-content"><div class="profile-intro"><p>${p.role}</p><span class="tag confirmed profile-verified">${withIcon('check',verification)}</span></div>
+ <section><h3>À propos</h3><p>${p.bio}</p></section>${profileFacts(p)}${profileReviews(id)}</div>`);
+}
+function chat(r,id,showName=true){
+ const p=juristOffer(r,id),messages=state.messages[r.id+':'+id]||[];
+ return `${showName?`<p class="muted">${esc(p.name)}</p>`:''}
+ <div class="chatlog" role="log" aria-label="Messages"><div class="msg"><small>${p.name}</small>${esc(p.message)}</div>${messages.map(m=>`<div class="msg mine"><small>Vous · ${esc(m.at)}</small>${esc(m.text)}</div>`).join('')}</div>
+ <form class="chat-composer" data-form="chat" data-person="${id}"><label for="message">Votre message</label>
+ <div class="composer-field"><textarea id="message" name="message" rows="2" required maxlength="1200" placeholder="Écrivez à ${p.name}…"></textarea><button class="btn primary with-icon">${withIcon('send','Envoyer')}</button></div></form>`;
+}
+const workshops=seed.map(r=>[r.title,r.id==='investir'?availabilityDemo.domain:r.domain]);
+const workshopDetails=[
+ {level:'5e secondaire',description:'À partir de mises en situation, les élèves jouent le rôle d’investisseurs. Ils évaluent les pratiques d’entreprises et leurs conséquences avant de prendre une décision d’investissement.',goals:['Découvrir les règles qui encadrent les sociétés par actions.','Réfléchir à la conduite responsable des entreprises.'],skills:'Analyser l’information et exercer son jugement critique.'},
+ {level:'Secondaire · 1er cycle',description:'Le groupe explore le système de justice à partir de situations concrètes et découvre le rôle des personnes qui y interviennent.',goals:['Reconnaître les principaux rôles au sein du système de justice.','Expliquer pourquoi le droit prévoit des règles et des procédures.'],skills:'Interpréter une situation et justifier son point de vue.'},
+ {level:'Secondaire · 2e cycle',description:'Les élèves examinent des règles de la vie collective et discutent de la façon dont elles s’appliquent dans des situations du quotidien.',goals:['Distinguer une règle de vie d’une règle de droit.','Expliquer comment les règles peuvent protéger les membres d’un groupe.'],skills:'Comparer des points de vue et argumenter.'},
+ {level:'Primaire · 3e cycle',description:'À l’aide d’exemples familiers, les élèves découvrent comment leurs droits et leurs responsabilités se manifestent dans la vie de tous les jours.',goals:['Repérer les droits et responsabilités dans une mise en situation.','Proposer des solutions respectueuses des personnes concernées.'],skills:'Collaborer et communiquer son raisonnement.'}
+];
+function workshopPreview(title){
+ const index=workshops.findIndex(([name])=>name===title);
+ if(index<0)return '<p>Choisissez un atelier pour consulter sa fiche.</p>';
+ const info=workshopDetails[index];
+ return `<section class="workshop-preview" aria-labelledby="selected-workshop">
+  <h3 id="selected-workshop">${esc(title)}</h3>
+  <dl class="facts">${fact('Niveau scolaire',info.level)}${fact('Thème',workshops[index][1])}</dl>
+  <h4>Description</h4><p>${esc(info.description)}</p>
+  <h4>Objectifs pédagogiques</h4><ul>${info.goals.map(goal=>`<li>${esc(goal)}</li>`).join('')}</ul>
+  <h4>Compétences transversales</h4><p>${esc(info.skills)}</p>
+ </section>`;
+}
+const audiences=['Primaire · 1er cycle','Primaire · 2e cycle','Primaire · 3e cycle','Secondaire · 1er cycle','Secondaire · 2e cycle','5e secondaire','Adultes','Autre public'];
+const val=k=>esc(formData[k]);
+function field(k,label,type='text',options=''){return `<label>${label}<input name="${k}" type="${type}" value="${val(k)}" ${options}></label>`;}
+function select(k,label,values){return `<label>${label}<select name="${k}" required><option value="">Choisir</option>${values.map(v=>`<option ${formData[k]===v?'selected':''}>${esc(v)}</option>`).join('')}</select></label>`;}
+function area(k,label,placeholder=''){return `<label>${label}<textarea name="${k}" rows="3" maxlength="1500" placeholder="${placeholder}">${val(k)}</textarea></label>`;}
+function wizard(){
+ if(!seenDraft){
+  const demoLanding=location.hash!=='#demande/brouillon'||!state.draft;
+  const {org,audience,size,city,language,format,duration}=availabilityDemo;
+  formData=demoLanding
+   ?{title:workshops[0][0],org,audience,size:String(size),city,language,format,duration:String(duration)}
+   :state.draft?.data?structuredClone(state.draft.data):{duration:'60',title:workshops[0][0]};
+  formData.language??='Français';
+  formData.availability??=legacyAvailability(formData);
+  step=demoLanding?2:state.draft?.step||0;
+  activeDate=formData.availability[0]?.date||'';
+  availabilityMonth=(demoLanding?availabilityDemo.availability[0].date:activeDate||todayAtMontreal()).slice(0,7);
+  seenDraft=true;
+ }
+ const titles=['L’atelier choisi','À quel groupe s’adresse l’atelier?','Quelles sont vos disponibilités?','Comment pouvons-nous vous joindre?','Vérifiez votre demande'];
+ banner('Espace demandeur','Demander un atelier','Décrivez votre atelier et indiquez vos disponibilités pour le jumelage.');
+ let contents;
+ if(step===0)contents=`${select('title','Atelier *',workshops.map(w=>w[0]))}<div id="workshop-preview" aria-live="polite">${workshopPreview(formData.title)}</div><h3>Informations sur votre activité</h3><div class="field-grid">${select('format','Format *',['En présentiel','En ligne'])}${field('duration','Durée en minutes *','number','required min="15" max="240"')}${select('language','Langue de l’atelier *',['Français','Anglais','Français et anglais'])}</div>${area('objectives','Objectifs pédagogiques (facultatif)','Que souhaitez-vous aborder avec votre groupe?')}`;
+ if(step===1)contents=`${field('org','Établissement ou organisme *','text','required maxlength="160"')}<div class="field-grid">${select('audience','Public *',audiences)}${field('size','Nombre de participants *','number','required min="1" max="500"')}</div>${formData.format==='En présentiel'?`<div class="field-grid">${field('city','Ville *','text','required maxlength="100"')}${field('address','Adresse de l’atelier (facultatif)','text','maxlength="220"')}</div>`:''}${area('needs','Besoins particuliers (facultatif)')}`;
+ if(step===2)contents=availabilityPicker();
+ if(step===3)contents=`<div class="field-grid">${field('name','Nom complet *','text','required autocomplete="name" maxlength="120"')}${field('email','Courriel *','email','required autocomplete="email" maxlength="180"')}</div>${field('phone','Téléphone (facultatif)','tel','autocomplete="tel" maxlength="40"')}`;
+ if(step===4)contents=`<div class="review">${[['Atelier',[formData.title,formData.duration+' minutes',formData.language].join(' · ')],['Public et établissement',[formData.org,formData.audience,formData.size+' participants',formData.format,formData.city,formData.address].filter(Boolean).join(' · ')],['Disponibilités',availabilitySummary(formData.availability)],['Coordonnées',[formData.name,formData.email,formData.phone].filter(Boolean).join(' · ')]].map(([label,value],i)=>`<section class="between"><div><h3>${label}</h3><p>${esc(value)}</p></div>${button('edit',icon('edit'),'compact icon-only',`data-value="${i}" ${speak('Modifier : '+label)}`)}</section>`).join('')}</div><div class="callout">Après l’envoi, vous pourrez suivre les réponses dans <strong>Mes ateliers</strong>.</div>`;
+ main.innerHTML=`<div class="form-shell"><ol class="steps" aria-label="Progression">${steps.map((label,i)=>`<li class="${i<step?'done':''}" ${i===step?'aria-current="step"':''}><span>${i<step?'✓':i+1}</span>${label}</li>`).join('')}</ol>
+ <form class="panel form-panel" data-form="request" ${step===2?'novalidate':''}><h2 id="step-title" tabindex="-1">${titles[step]}</h2>${step<4&&step!==2?'<p>Les champs marqués d’un astérisque sont obligatoires.</p>':''}${contents}<p class="error" role="alert" id="form-error" tabindex="-1"></p>
+ <div class="form-actions"><div class="actions">${step?button('previous',withIcon('back','Précédent'),'with-icon'):link('#ateliers',withIcon('back','Mes ateliers'),'with-icon')}${button('draft',withIcon('save','Enregistrer le brouillon'),'text-button with-icon')}</div><button class="btn primary ${step===4?'with-icon':''}">${step===4?withIcon('send','Envoyer la demande'):'Continuer'}</button></div></form></div>`;
+}
+const weekdays=['Lun.','Mar.','Mer.','Jeu.','Ven.','Sam.','Dim.'];
+function todayAtMontreal(){
+ const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+ const values=Object.fromEntries(parts.map(({type,value})=>[type,value]));
+ return values.year+'-'+values.month+'-'+values.day;
+}
+function legacyAvailability(data){
+ if(data.mode!=='fixed'||!data.date||!data.time)return [];
+ const days=new Map();
+ for(const [date,start] of [[data.date,data.time],...(data.second&&data.date2&&data.time2?[[data.date2,data.time2]]:[])]){
+  if(!days.has(date))days.set(date,{date,ranges:[]});
+  days.get(date).ranges.push({start,end:endAt(start,data.duration||60)});
+ }
+ return [...days.values()];
+}
+function orderedAvailability(days){return [...days].sort((a,b)=>a.date.localeCompare(b.date));}
+const clockMinutes=time=>Number(time.slice(0,2))*60+Number(time.slice(3));
+function activityTime(ranges){
+ return [...ranges].sort((a,b)=>a.start.localeCompare(b.start)).map(({start,end})=>start&&end?timeFmt(start)+' à '+timeFmt(end):'Horaire à compléter').join(', ');
+}
+function availabilitySummary(days){
+ return orderedAvailability(days).map(day=>dateFmt(day.date)+' · '+activityTime(day.ranges)).join(' / ');
+}
+function shiftMonth(month,amount){
+ const date=new Date(month+'-01T12:00:00Z');
+ date.setUTCMonth(date.getUTCMonth()+amount);
+ return date.toISOString().slice(0,7);
+}
+const quarterHours=['00','15','30','45'];
+const quarterTime=/^(?:[01][0-9]|2[0-3]):(?:00|15|30|45)$/;
+const availabilityTimes=Array.from({length:14},(_,i)=>String(i+7).padStart(2,'0'))
+ .flatMap(hour=>quarterHours.map(minute=>hour+':'+minute)).slice(1);
+const startTimes=availabilityTimes.slice(0,-1);
+const pickerIcon=name=>`<span class="icon icon-${name}" aria-hidden="true"></span>`;
+function endTimes(start){return startTimes.includes(start)?availabilityTimes.filter(time=>time>start):[];}
+function timeOptions(times,value,placeholder='Choisir'){
+ return `<option value="">${placeholder}</option>`+times.map(time=>
+  `<option value="${time}" ${value===time?'selected':''}>${Number(time.slice(0,2))} h ${time.slice(3)}</option>`
+ ).join('');
+}
+function timeSelect(name,label,value,times=startTimes){
+ return `<label>${label}<select name="${name}" data-availability-time required ${times.length?'':'disabled'}>${timeOptions(times,value,times.length?'Choisir':'Choisir le début d’abord')}</select></label>`;
+}
+function availabilityPicker(){
+ const days=orderedAvailability(formData.availability),selected=days.find(day=>day.date===activeDate);
+ const first=new Date(availabilityMonth+'-01T12:00:00Z'),offset=(first.getUTCDay()+6)%7;
+ const last=new Date(shiftMonth(availabilityMonth,1)+'-01T12:00:00Z');
+ last.setUTCDate(0);
+ const today=todayAtMontreal();
+ const calendarDays=Array.from({length:last.getUTCDate()},(_,i)=>{
+  const date=availabilityMonth+'-'+String(i+1).padStart(2,'0'),picked=days.some(day=>day.date===date);
+  const label=dateFmt(date,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  return `<button type="button" class="cal-day ${date===activeDate?'active':''}" data-act="availability-day" data-value="${date}" aria-label="${label}" aria-pressed="${picked}" ${date===today?'aria-current="date"':''}>${i+1}${picked?'<span aria-hidden="true">✓</span>':''}</button>`;
+ }).join('');
+ return `<p>Choisissez une ou plusieurs dates, puis indiquez les plages horaires où votre groupe est disponible.</p>
+ <div class="availability-layout"><section class="availability-calendar" aria-label="Calendrier des disponibilités">
+ <div class="between calendar-nav">${button('availability-month',pickerIcon('chevron icon-back'),'compact icon-button','data-value="-1" aria-label="Mois précédent" title="Mois précédent"')}<h3 aria-live="polite">${dateFmt(availabilityMonth+'-01',{month:'long',year:'numeric'})}</h3>${button('availability-month',pickerIcon('chevron'),'compact icon-button','data-value="1" aria-label="Mois suivant" title="Mois suivant"')}</div>
+ <div class="calendar-grid">${weekdays.map(day=>`<span class="cal-weekday">${day}</span>`).join('')}${'<span aria-hidden="true"></span>'.repeat(offset)}${calendarDays}</div></section>
+ <section class="availability-editor" aria-label="Plages horaires">${selected?`<div class="between"><h3 id="availability-day-title" tabindex="-1">${dateFmt(activeDate,{weekday:'long',day:'numeric',month:'long'})}</h3>${button('availability-remove-day',pickerIcon('close'),'compact icon-button','aria-label="Retirer la date" title="Retirer la date"')}</div>
+ <p>Choisissez vos heures par tranches de 15 minutes, après 7 h et avant 21 h.</p>
+ ${selected.ranges.map(({start,end},i)=>`<fieldset class="availability-range"><legend>Plage ${i+1}</legend><div class="field-grid">${timeSelect('start-'+i,'Début',start)}${timeSelect('end-'+i,'Fin',end,endTimes(start))}</div>
+ ${selected.ranges.length>1?button('availability-remove-range',pickerIcon('close'),'compact icon-button range-remove',`data-value="${i}" aria-label="Retirer la plage ${i+1}" title="Retirer la plage ${i+1}"`):''}</fieldset>`).join('')}
+ ${button('availability-add-range',pickerIcon('plus')+' Ajouter une plage','compact add-range')}`:'<h3>Plages horaires</h3><p>Sélectionnez une date dans le calendrier pour ajouter vos heures de disponibilité.</p>'}</section></div>
+ ${days.length?`<section class="selected-dates"><h3>${plural(days.length,'date sélectionnée','dates sélectionnées')}</h3><ul>${days.map(day=>`<li><button type="button" class="selected-date" data-act="availability-day" data-value="${day.date}"><strong>${dateFmt(day.date)}</strong><span>${activityTime(day.ranges)}</span></button></li>`).join('')}</ul></section>`:''}
+ <div class="callout"><strong>Bon à savoir</strong><p>Prévoyez au moins ${val('duration')} minutes par plage pour permettre la tenue de l’atelier. Les heures sont celles de Montréal.</p></div>`;
+}
+function remember(form){
+ const data=new FormData(form);
+ if(step===2){
+  const day=formData.availability.find(item=>item.date===activeDate);
+  if(day)day.ranges.forEach((range,i)=>{
+   range.start=data.get('start-'+i)||'';
+   range.end=data.get('end-'+i)||'';
+  });
+  return;
+ }
+ Object.assign(formData,Object.fromEntries(data));
+}
+function availabilityProblem(){
+ const days=orderedAvailability(formData.availability);
+ if(!days.length)return {message:'Sélectionnez au moins une date et renseignez une plage horaire.'};
+ for(const day of days){
+  const label=dateFmt(day.date);
+  if(day.ranges.some(({start,end})=>!start||!end))return {date:day.date,message:'Complétez les plages horaires du '+label+'.'};
+  const ranges=[...day.ranges].sort((a,b)=>a.start.localeCompare(b.start));
+  for(const [i,{start,end}] of ranges.entries()){
+   if(!quarterTime.test(start)||!quarterTime.test(end))return {date:day.date,message:'Le '+label+', choisissez des heures se terminant par 00, 15, 30 ou 45 minutes.'};
+   if(!startTimes.includes(start)||!availabilityTimes.includes(end))return {date:day.date,message:'Le '+label+', choisissez des heures après 7 h et avant 21 h.'};
+   if(start>=end)return {date:day.date,message:'Le '+label+', l’heure de fin doit suivre l’heure de début.'};
+   if(clockMinutes(end)-clockMinutes(start)<Number(formData.duration))return {date:day.date,message:'Le '+label+', chaque plage doit durer au moins '+formData.duration+' minutes.'};
+   if(i&&start<ranges[i-1].end)return {date:day.date,message:'Les plages horaires du '+label+' se chevauchent.'};
+  }
+ }
+ return null;
+}
+function showAvailabilityProblem(problem){
+ if(problem.date){activeDate=problem.date;availabilityMonth=activeDate.slice(0,7);wizard();}
+ const error=main.querySelector('#form-error');error.textContent=problem.message;error.focus();
+}
+function editAvailability(act,value,form){
+ remember(form);
+ const days=formData.availability;
+ const day=days.find(item=>item.date===activeDate);
+ let focus='[data-act="availability-add-range"]';
+ if(act==='availability-month'){
+  availabilityMonth=shiftMonth(availabilityMonth,Number(value));
+  focus=`[data-act="availability-month"][data-value="${value}"]`;
+ }else if(act==='availability-day'){
+  activeDate=value;availabilityMonth=value.slice(0,7);
+  if(!days.some(item=>item.date===value))days.push({date:value,ranges:[{start:'',end:''}]});
+  focus='#availability-day-title';
+ }else if(act==='availability-remove-day'){
+  days.splice(days.indexOf(day),1);
+  focus=`[data-act="availability-day"][data-value="${activeDate}"]`;
+  availabilityMonth=activeDate.slice(0,7);activeDate='';
+ }else if(act==='availability-add-range'){
+  day.ranges.push({start:'',end:''});
+  focus=`[name="start-${day.ranges.length-1}"]`;
+ }else{
+  day.ranges.splice(Number(value),1);
+ }
+ wizard();main.querySelector(focus)?.focus({preventScroll:act==='availability-month'});
+}
+function requestSubmit(form){
+ remember(form);
+ if(step===2||step===4){const problem=availabilityProblem();if(problem){step=2;wizard();showAvailabilityProblem(problem);return;}}
+ if(step<4){step++;wizard();document.querySelector('#step-title').focus();return;}
+ const {title,format,duration,language,org,audience,size,city,address,objectives,needs,availability}=formData;
+ const r={id:'atelier-'+Date.now(),title,domain:workshops.find(w=>w[0]===title)?.[1]||'Éducation juridique',format,language,duration:Number(duration),org,audience,size:Number(size),city:format==='En présentiel'?city:'',address:format==='En présentiel'?address:'',objectives,needs,people:[]};
+ r.availability=orderedAvailability(availability);
+ state.requests.unshift(r);state.draft=null;seenDraft=false;filter='all';save();go('#atelier/'+r.id);notify('Votre demande a été envoyée.');
+}
+function current(){return state.requests.find(r=>r.id===location.hash.split('/')[1]);}
+function go(hash){if(location.hash===hash)render(true);else location.hash=hash;}
+let renderedPage='';
+function render(focus=false){
+ const page=location.hash||'#demande',r=current();
+ const isForm=page==='#demande'||page==='#demande/brouillon';
+ if(page!==renderedPage)seenDraft=false;
+ renderedPage=page;
+ for(const id of ['#nav-list','#nav-form']){
+  const nav=document.querySelector(id);
+  if((id==='#nav-form')===isForm)nav.setAttribute('aria-current','page');
+  else nav.removeAttribute('aria-current');
+ }
+ const [, ,route,person]=page.split('/');
+ if(isForm)wizard();
+ else if(r&&route==='profil'&&r.people.includes(person))profilePage(r,person);
+ else if(r)detail(r);
+ else dashboard();
+ if(focus){main.focus({preventScroll:true});window.scrollTo(0,0);}
+}
+function modal(title,content){
+ returnFocus=document.activeElement;
+ dialog.innerHTML=`<div class="between dialog-heading"><h2 id="dialog-title">${title}</h2>${button('close',icon('close'),'compact icon-only',speak('Fermer'))}</div>${content}`;
+ dialog.showModal();
+}
+function close(){if(dialog.open)dialog.close();}
+dialog.addEventListener('close',()=>{returnFocus?.focus();returnFocus=null;dialog.innerHTML='';});
+function matchModal(r,id,reschedule=false){
+ const p=juristOffer(r,id),accept=Boolean(p.date&&!reschedule),base=reschedule?r.match:{};
+ const fields=`<div class="field-grid"><label>Date *<input name="date" type="date" value="${base.date||''}"></label><label>Heure de début *<input name="time" type="time" value="${base.time||''}"></label></div><p class="muted">Heure de Montréal · Durée de ${r.duration} minutes.</p>`;
+ modal(reschedule?'Modifier la date ou l’heure':accept?'Choisir ce juriste':'Proposer un horaire',`<div class="identity">${avatar(id)}<div><h3>${p.name}</h3><p>${p.role}</p></div></div>
+ <form data-form="match" data-person="${id}" data-reschedule="${reschedule}">
+ ${accept?`<fieldset><legend>Horaire de l’atelier</legend><label class="choice"><input type="radio" name="choice" value="accept" checked><span><strong>Accepter le créneau proposé</strong><small>${slot(p.date,p.time,r.duration)}</small></span></label><label class="choice"><input type="radio" name="choice" value="counter"><span><strong>Proposer un autre horaire</strong></span></label></fieldset>`:''}
+ <div data-counter ${accept?'hidden':''}>${fields}</div><p class="callout" data-match-help>${accept?'En acceptant ce créneau, vous confirmez l’atelier.':'L’horaire sera confirmé après l’acceptation du juriste.'}</p>
+ <div class="actions right">${button('close','Annuler')}<button class="btn primary" data-match-submit>${accept?'Confirmer l’atelier':'Envoyer la proposition'}</button></div></form>`);
+ if(!accept)dialog.querySelectorAll('[data-counter] input').forEach(input=>input.required=true);
+}
+function confirmDialog(title,message,label,act){
+ modal(title,`<p>${message}</p><div class="actions right">${button('close','Retour')}${button(act,label,'primary')}</div>`);
+}
+function download(name,value,type){const url=URL.createObjectURL(new Blob([value],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function calendar(r){
+ const m=r.match, compact=(date,time)=>date.replaceAll('-','')+'T'+time.replace(':','')+'00';
+ const end=endAt(m.time,r.duration);let endDate=m.date;
+ if(end<m.time){const next=new Date(m.date+'T12:00:00Z');next.setUTCDate(next.getUTCDate()+1);endDate=next.toISOString().slice(0,10);}
+ const clean=s=>String(s).replace(/[\\;,\n\r]/g,c=>c==='\n'||c==='\r'?'\\n':'\\'+c);
+ download('atelier-educaloi.ics',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Éducaloi//Prototype//FR','BEGIN:VEVENT','UID:'+r.id+'@prototype.educaloi','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d{3}/g,''),'DTSTART;TZID=America/Toronto:'+compact(m.date,m.time),'DTEND;TZID=America/Toronto:'+compact(endDate,end),'SUMMARY:'+clean(r.title),'LOCATION:'+clean(r.format==='En ligne'?'En ligne':workshopAddress(r)),'DESCRIPTION:'+clean(people[m.person].name),'END:VEVENT','END:VCALENDAR',''].join('\r\n'),'text/calendar;charset=utf-8');
+}
+document.addEventListener('click',e=>{
+ const target=e.target.closest('[data-act]');if(!target)return;
+ const {act,value,person}=target.dataset,r=current(),form=main.querySelector('[data-form="request"]');
+ switch(act){
+ case 'start-demo':
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();seenDraft=false;go('#demande');return;
+ case 'skip':e.preventDefault();main.focus();main.scrollIntoView();return;
+ case 'filter':filter=value;dashboard();main.querySelector(`[data-value="${value}"]`)?.focus();return;
+ case 'availability-month':case 'availability-day':case 'availability-remove-day':case 'availability-add-range':case 'availability-remove-range':editAvailability(act,value,form);return;
+ case 'draft':remember(form);state.draft={step,data:{...formData}};save();notify('Brouillon enregistré dans ce navigateur.');return;
+ case 'previous':case 'edit':remember(form);step=act==='previous'?step-1:Number(value);wizard();document.querySelector('#step-title').focus();return;
+ case 'close':close();return;
+ case 'reset':confirmDialog('Réinitialiser la démo?','Les demandes, messages et brouillons créés dans ce navigateur seront effacés.','Réinitialiser','reset-confirm');return;
+ case 'reset-confirm':state=initial();seenDraft=false;filter='all';save();close();go('#ateliers');notify('Démo réinitialisée.');return;
+ }
+ if(!r)return;
+ switch(act){
+ case 'pin-person':{
+  if(!r.people.includes(person)||r.cancelled||r.match?.confirmed)return;
+  const pinned=new Set(r.pinnedPeople);
+  const wasPinned=pinned.has(person);
+  if(wasPinned)pinned.delete(person);else pinned.add(person);
+  r.pinnedPeople=[...pinned];
+  save();render();
+  main.querySelector(`[data-act="pin-person"][data-person="${person}"]`)?.focus();
+  notify(wasPinned?'Profil désépinglé.':'Profil épinglé en haut de la liste.');
+  return;
+ }
+ case 'open-profile':
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!r.people.includes(person))return;
+  e.preventDefault();openProfile(person);return;
+ case 'chat':
+  modal('Conversation',chat(r,person));
+  if(!r.readConversations?.includes(person)){
+   (r.readConversations??=[]).push(person);
+   save();
+   target.querySelector('.unread-dot')?.remove();
+   target.setAttribute('aria-label','Discuter avec '+people[person].name);
+  }
+  return;
+ case 'match':matchModal(r,person);return;
+ case 'reschedule':matchModal(r,r.match.person,true);return;
+ case 'calendar':calendar(r);return;
+ case 'copy-address':void copyAddress(r);return;
+ case 'material':{const names=['Guide d’animation','Présentation','Fiches d’activités'],samples=['Présentez l’objectif de l’atelier, puis demandez au groupe de partager un exemple lié au sujet.','1. Présenter le sujet.\n2. Examiner un exemple en groupe.\n3. Revenir sur les idées principales.','En petits groupes, discutez d’une situation concrète et proposez une solution.'];download('atelier-document-'+(Number(value)+1)+'.txt',names[value]+'\n'+r.title+'\n\nExemple fictif pour le prototype\n\n'+samples[value],'text/plain;charset=utf-8');return;}
+ case 'cancel':confirmDialog('Annuler l’atelier?','L’atelier passera au statut Annulé dans Mes ateliers.','Annuler l’atelier','cancel-confirm');return;
+ case 'change-person':confirmDialog('Demander un autre juriste?','Le jumelage actuel sera fermé et vous pourrez examiner les autres disponibilités.','Ouvrir le jumelage','change-confirm');return;
+ case 'cancel-confirm':r.cancelled=true;delete r.match;notify('Atelier annulé.');break;
+ case 'change-confirm':{const previous=r.match.person;delete r.match;r.people=r.people.filter(id=>id!==previous);notify('La demande de jumelage est rouverte.');break;}
+ case 'demo-interest':r.people=['sophie'];notify('Intérêt de Me Sophie Tremblay simulé.');render();r.fresh=true;save();main.querySelector('.breadcrumb a')?.focus({preventScroll:true});return;
+ case 'simulate':r.match.confirmed=true;delete r.match.previous;notify('Jumelage confirmé.');break;
+ case 'decline':case 'withdraw':{const previous=r.match.previous;if(previous)r.match=previous;else delete r.match;notify(act==='decline'?'La juriste a décliné la proposition.':'Proposition retirée.');break;}
+ default:return;
+ }
+ save();close();render();main.querySelector('.breadcrumb a')?.focus({preventScroll:true});
+});
+document.addEventListener('change',e=>{
+ const form=e.target.form;
+ if(form?.dataset.form==='request'&&step===0&&e.target.name==='title'){
+  remember(form);
+  main.querySelector('#workshop-preview').innerHTML=workshopPreview(formData.title);
+ }
+ if(form?.dataset.form==='request'&&step===2&&e.target.hasAttribute('data-availability-time')){
+  if(e.target.name.startsWith('start-')){
+   const end=form.elements.namedItem('end-'+e.target.name.slice('start-'.length));
+   const choices=endTimes(e.target.value);
+   end.innerHTML=timeOptions(choices,end.value,choices.length?'Choisir':'Choisir le début d’abord');
+   end.disabled=!choices.length;
+  }
+  remember(form);
+  const list=main.querySelectorAll('.selected-date');
+  orderedAvailability(formData.availability).forEach((day,i)=>{
+   if(list[i])list[i].lastElementChild.textContent=activityTime(day.ranges);
+  });
+ }
+ if(form?.dataset.form==='match'&&e.target.name==='choice'){
+  const counter=e.target.value==='counter';form.querySelector('[data-counter]').hidden=!counter;form.querySelectorAll('[data-counter] input').forEach(input=>input.required=counter);
+  form.querySelector('[data-match-submit]').textContent=counter?'Envoyer la proposition':'Confirmer l’atelier';
+  form.querySelector('[data-match-help]').textContent=counter?'L’horaire sera confirmé après l’acceptation du juriste.':'En acceptant ce créneau, vous confirmez l’atelier.';
+ }
+});
+document.addEventListener('submit',e=>{
+ const form=e.target;if(!form.dataset.form)return;e.preventDefault();
+ if(form.dataset.form==='request'){requestSubmit(form);return;}
+ const r=current();if(!r)return;
+ const id=form.dataset.person,data=new FormData(form);
+ if(form.dataset.form==='match'){
+  const accept=data.get('choice')==='accept',p=juristOffer(r,id),old=form.dataset.reschedule==='true'?r.match:null;
+  r.match={person:id,date:accept?p.date:data.get('date'),time:accept?p.time:data.get('time'),confirmed:accept,...(old?{previous:old}:{})};
+  if(!r.people.includes(id))r.people.push(id);
+  save();close();
+  if(location.hash.includes('/profil/'))go('#atelier/'+r.id);
+  else{render();main.querySelector('.breadcrumb a')?.focus({preventScroll:true});}
+  notify(accept?'Jumelage confirmé.':'Proposition envoyée.');return;
+ }
+ if(form.dataset.form==='chat'){
+  const input=form.elements.message;const message=input.value.trim();if(!message){input.setCustomValidity('Écrivez un message avant de l’envoyer.');input.reportValidity();input.addEventListener('input',()=>input.setCustomValidity(''),{once:true});return;}
+  const at=new Intl.DateTimeFormat('fr-CA',{hour:'numeric',minute:'2-digit',timeZone:'America/Toronto'}).format(new Date());
+  (state.messages[r.id+':'+id]??=[]).push({text:message,at});save();
+  const log=form.previousElementSibling;log.insertAdjacentHTML('beforeend',`<div class="msg mine"><small>Vous · ${esc(at)}</small>${esc(message)}</div>`);log.scrollTop=log.scrollHeight;form.reset();input.focus();notify('Message ajouté à la conversation.');
+ }
+});
+document.querySelector('[data-act=reset]').innerHTML=withIcon('reset','Réinitialiser la démo');
+window.addEventListener('hashchange',()=>{close();render(true);});
+render();
+</script></body></html>
